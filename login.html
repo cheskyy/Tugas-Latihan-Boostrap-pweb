@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - PelatihanKu</title>
+
+  <meta name="google-signin-client_id" content="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+
+    .login-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .login-title {
+      color: #333;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2rem;
+    }
+
+    .form-control {
+      border-radius: 10px;
+      padding: 12px 20px;
+      border: 2px solid #e1e5e9;
+      transition: all 0.3s ease;
+      font-size: 16px;
+    }
+
+    .form-control:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+
+    .input-group-text {
+      background: #f8f9fa;
+      border: 2px solid #e1e5e9;
+      border-right: none;
+      color: #6c757d;
+    }
+
+    .form-control:focus + .input-group-text,
+    .input-group-text:focus {
+      border-color: #667eea;
+    }
+
+    .btn-login {
+      background: linear-gradient(45deg, #667eea, #764ba2);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 30px;
+      font-weight: 600;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+      background: linear-gradient(45deg, #764ba2, #667eea);
+    }
+
+    .divider {
+      text-align: center;
+      margin: 20px 0;
+      position: relative;
+    }
+
+    .divider::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: #e1e5e9;
+    }
+
+    .divider span {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 0 15px;
+      color: #6c757d;
+      font-size: 14px;
+    }
+
+    .social-btn {
+      border: 2px solid #e1e5e9;
+      border-radius: 10px;
+      padding: 10px 20px;
+      background: white;
+      color: #6c757d;
+      text-decoration: none;
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      transition: all 0.3s ease;
+      margin-bottom: 10px;
+    }
+
+    .social-btn:hover {
+      border-color: #667eea;
+      color: #667eea;
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 20px;
+      color: #6c757d;
+    }
+
+    .register-link a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .logo i {
+      font-size: 3rem;
+      color: #667eea;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <div class="login-card">
+        <div class="logo">
+          <i class="bi bi-mortarboard-fill"></i>
+        </div>
+
+        <h3 class="login-title">Selamat Datang Kembali</h3>
+
+        <form onsubmit="return login()">
+          <div class="mb-3">
+            <label for="email" class="form-label fw-semibold">Email</label>
+            <div class="input-group">
+              <input type="email" id="email" class="form-control" placeholder="Masukkan email Anda" required>
+              <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="password" class="form-label fw-semibold">Password</label>
+            <div class="input-group">
+              <input type="password" id="password" class="form-control" placeholder="Masukkan password Anda" required>
+              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            </div>
+          </div>
+
+          <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="rememberMe">
+            <label class="form-check-label" for="rememberMe">Ingat saya</label>
+          </div>
+
+          <button type="submit" class="btn btn-login">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Masuk
+          </button>
+        </form>
+
+        <div class="divider">
+          <span>atau</span>
+        </div>
+
+        <a href="#" class="social-btn google-login-btn" onclick="handleGoogleLogin()">
+          <i class="bi bi-google me-2"></i>Login dengan Google
+        </a>
+
+        <div class="register-link">
+          Belum punya akun? <a href="register.html">Daftar sekarang</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function login() {
+  // Simple validation
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+
+  if (email && password) {
+    // Simulate user database (in real app, this would be server-side)
+    const users = {
+      'john@example.com': {
+        name: 'John Doe',
+        email: 'john@example.com',
+        password: 'password123',
+        joinDate: 'Januari 2024',
+        level: 'Pelajar Aktif',
+        loginMethod: 'email',
+        avatar: 'https://via.placeholder.com/80x80/667eea/ffffff?text=JD',
+        courses: {
+          'web-dev': { name: 'Web Development', progress: 75, status: 'Sedang Dipelajari' },
+          'ui-ux': { name: 'UI/UX Design', progress: 60, status: 'Sedang Dipelajari' },
+          'data-science': { name: 'Data Science', progress: 30, status: 'Baru Dimulai' }
+        },
+        totalCourses: 12,
+        completedCourses: 8,
+        totalHours: 45,
+        rating: 4.8
+      },
+      'admin@pelatihanku.com': {
+        name: 'Admin Pelatihan',
+        email: 'admin@pelatihanku.com',
+        password: 'admin123',
+        joinDate: 'Desember 2023',
+        level: 'Instruktur',
+        loginMethod: 'email',
+        avatar: 'https://via.placeholder.com/80x80/ff6b6b/ffffff?text=AD',
+        courses: {
+          'web-dev': { name: 'Web Development', progress: 100, status: 'Selesai' },
+          'ui-ux': { name: 'UI/UX Design', progress: 100, status: 'Selesai' },
+          'data-science': { name: 'Data Science', progress: 100, status: 'Selesai' },
+          'python-basic': { name: 'Python Basic', progress: 100, status: 'Selesai' },
+          'javascript': { name: 'JavaScript Advanced', progress: 90, status: 'Sedang Dipelajari' }
+        },
+        totalCourses: 25,
+        completedCourses: 20,
+        totalHours: 120,
+        rating: 4.9
+      },
+      'student@test.com': {
+        name: 'Student Test',
+        email: 'student@test.com',
+        password: 'student123',
+        joinDate: 'Maret 2024',
+        level: 'Pemula',
+        loginMethod: 'email',
+        avatar: 'https://via.placeholder.com/80x80/51cf66/ffffff?text=ST',
+        courses: {
+          'web-dev': { name: 'Web Development', progress: 10, status: 'Baru Dimulai' }
+        },
+        totalCourses: 1,
+        completedCourses: 0,
+        totalHours: 5,
+        rating: 0
+      }
+    };
+
+    // Check if user exists and password is correct
+    if (users[email] && users[email].password === password) {
+      // Store user data in localStorage
+      localStorage.setItem('currentUser', JSON.stringify(users[email]));
+      localStorage.setItem('isLoggedIn', 'true');
+
+      // Success message
+      alert('Login berhasil! Selamat datang ' + users[email].name);
+
+      // Redirect to dashboard
+      window.location.href = "dashboard.html";
+    } else {
+      alert('Email atau password salah!');
+    }
+  } else {
+    alert('Harap isi email dan password!');
+  }
+  return false;
+}
+
+// Handle Google Login
+function handleGoogleLogin() {
+  // Simulate Google OAuth flow
+  showGoogleLoginModal();
+}
+
+// Show Google Login Modal
+function showGoogleLoginModal() {
+  // Create modal for Google account selection
+  const modalHTML = `
+    <div class="modal fade" id="googleLoginModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-white border-0">
+            <h5 class="modal-title fw-bold">Pilih Akun Google</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="google-account-option p-3 border rounded mb-3" onclick="selectGoogleAccount('sarah@gmail.com')">
+              <div class="d-flex align-items-center">
+                <img src="https://via.placeholder.com/40x40/dc3545/ffffff?text=S" alt="Sarah" class="rounded-circle me-3">
+                <div>
+                  <div class="fw-semibold">Sarah Johnson</div>
+                  <small class="text-muted">sarah@gmail.com</small>
+                </div>
+              </div>
+            </div>
+            <div class="google-account-option p-3 border rounded mb-3" onclick="selectGoogleAccount('mike@gmail.com')">
+              <div class="d-flex align-items-center">
+                <img src="https://via.placeholder.com/40x40/28a745/ffffff?text=M" alt="Mike" class="rounded-circle me-3">
+                <div>
+                  <div class="fw-semibold">Mike Chen</div>
+                  <small class="text-muted">mike@gmail.com</small>
+                </div>
+              </div>
+            </div>
+            <div class="google-account-option p-3 border rounded" onclick="selectGoogleAccount('lisa@gmail.com')">
+              <div class="d-flex align-items-center">
+                <img src="https://via.placeholder.com/40x40/ffc107/000000?text=L" alt="Lisa" class="rounded-circle me-3">
+                <div>
+                  <div class="fw-semibold">Lisa Wong</div>
+                  <small class="text-muted">lisa@gmail.com</small>
+                </div>
+              </div>
+            </div>
+            <hr>
+            <button class="btn btn-outline-secondary w-100" onclick="useAnotherAccount()">
+              <i class="bi bi-plus-circle me-2"></i>Gunakan akun lain
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Add modal to body
+  document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+  // Show modal
+  const modal = new bootstrap.Modal(document.getElementById('googleLoginModal'));
+  modal.show();
+
+  // Remove modal from DOM after hide
+  document.getElementById('googleLoginModal').addEventListener('hidden.bs.modal', function() {
+    this.remove();
+  });
+}
+
+// Select Google Account
+function selectGoogleAccount(email) {
+  // Simulate Google user data
+  const googleUsers = {
+    'sarah@gmail.com': {
+      name: 'Sarah Johnson',
+      email: 'sarah@gmail.com',
+      joinDate: 'Februari 2024',
+      level: 'Pelajar Aktif',
+      loginMethod: 'google',
+      avatar: 'https://via.placeholder.com/80x80/dc3545/ffffff?text=SJ',
+      courses: {
+        'web-dev': { name: 'Web Development', progress: 85, status: 'Sedang Dipelajari' },
+        'ui-ux': { name: 'UI/UX Design', progress: 70, status: 'Sedang Dipelajari' },
+        'mobile-dev': { name: 'Mobile Development', progress: 45, status: 'Sedang Dipelajari' }
+      },
+      totalCourses: 15,
+      completedCourses: 10,
+      totalHours: 80,
+      rating: 4.7
+    },
+    'mike@gmail.com': {
+      name: 'Mike Chen',
+      email: 'mike@gmail.com',
+      joinDate: 'Januari 2024',
+      level: 'Expert',
+      loginMethod: 'google',
+      avatar: 'https://via.placeholder.com/80x80/28a745/ffffff?text=MC',
+      courses: {
+        'web-dev': { name: 'Web Development', progress: 100, status: 'Selesai' },
+        'data-science': { name: 'Data Science', progress: 100, status: 'Selesai' },
+        'ai-ml': { name: 'AI & Machine Learning', progress: 95, status: 'Sedang Dipelajari' },
+        'cloud-computing': { name: 'Cloud Computing', progress: 80, status: 'Sedang Dipelajari' }
+      },
+      totalCourses: 30,
+      completedCourses: 25,
+      totalHours: 200,
+      rating: 4.9
+    },
+    'lisa@gmail.com': {
+      name: 'Lisa Wong',
+      email: 'lisa@gmail.com',
+      joinDate: 'April 2024',
+      level: 'Pemula',
+      loginMethod: 'google',
+      avatar: 'https://via.placeholder.com/80x80/ffc107/000000?text=LW',
+      courses: {
+        'web-dev': { name: 'Web Development', progress: 25, status: 'Sedang Dipelajari' }
+      },
+      totalCourses: 2,
+      completedCourses: 0,
+      totalHours: 12,
+      rating: 0
+    }
+  };
+
+  const userData = googleUsers[email];
+
+  // Store user data in localStorage
+  localStorage.setItem('currentUser', JSON.stringify(userData));
+  localStorage.setItem('isLoggedIn', 'true');
+
+  // Close modal
+  const modal = bootstrap.Modal.getInstance(document.getElementById('googleLoginModal'));
+  modal.hide();
+
+  // Success message
+  alert('Login Google berhasil! Selamat datang ' + userData.name);
+
+  // Redirect to dashboard
+  window.location.href = "dashboard.html";
+}
+
+// Use Another Account (simulasi)
+function useAnotherAccount() {
+  const email = prompt('Masukkan email Google Anda:');
+  if (email) {
+    // Simulate new Google user
+    const newUser = {
+      name: email.split('@')[0].replace('.', ' ').replace(/\b\w/g, l => l.toUpperCase()),
+      email: email,
+      joinDate: 'Baru saja',
+      level: 'Pemula',
+      loginMethod: 'google',
+      avatar: `https://via.placeholder.com/80x80/6f42c1/ffffff?text=${email.charAt(0).toUpperCase()}`,
+      courses: {
+        'web-dev': { name: 'Web Development', progress: 5, status: 'Baru Dimulai' }
+      },
+      totalCourses: 1,
+      completedCourses: 0,
+      totalHours: 2,
+      rating: 0
+    };
+
+    // Store user data
+    localStorage.setItem('currentUser', JSON.stringify(newUser));
+    localStorage.setItem('isLoggedIn', 'true');
+
+    // Close modal
+    const modal = bootstrap.Modal.getInstance(document.getElementById('googleLoginModal'));
+    modal.hide();
+
+    // Success message
+    alert('Login Google berhasil! Selamat datang ' + newUser.name);
+
+    // Redirect to dashboard
+    window.location.href = "dashboard.html";
+  }
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Google Identity Services (for real Google login - commented out for demo) -->
+<!-- <script src="https://accounts.google.com/gsi/client" async defer></script> -->
+</body>
+</html>
